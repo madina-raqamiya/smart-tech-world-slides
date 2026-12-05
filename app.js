@@ -104,7 +104,12 @@
   function render() {
     clearTimers();
     var s = BY[cur];
-    elImg.src = s.src; layout();
+    if (elImg.getAttribute('src') !== s.src) {
+      elImg.style.visibility = 'hidden';
+      elImg.onload = elImg.onerror = function () { elImg.style.visibility = 'visible'; };
+      elImg.src = s.src;
+    } else { elImg.style.visibility = 'visible'; }
+    layout();
     elHot.innerHTML = ''; elMarks.innerHTML = '';
     var hs = s.hs, k = s.kind;
     function H_(name, fn) { if (hs[name]) hot(hs[name], fn); }
@@ -114,7 +119,7 @@
 
     if (k === 'login') {
       var inp = document.createElement('input'); inp.type = 'text'; inp.className = 'namein'; inp.id = 'nameIn';
-      inp.setAttribute('autocomplete', 'off'); inp.setAttribute('spellcheck', 'false'); inp.setAttribute('aria-label', 'اكتب اسمك');
+      inp.setAttribute('autocomplete', 'off'); inp.setAttribute('spellcheck', 'false'); inp.setAttribute('aria-label', 'اكتب اسمك'); inp.setAttribute('placeholder', 'اكتب اسمك');
       var r = hs.input; inp.style.left = r[0] + '%'; inp.style.top = r[1] + '%'; inp.style.width = r[2] + '%'; inp.style.height = r[3] + '%';
       inp.value = S.name || '';
       elHot.appendChild(inp);
@@ -127,6 +132,7 @@
       H_('progress', function () { go('progress'); });
       H_('exit', function () { go('login'); });
       var t = totals();
+      if (!window.__pl) { window.__pl = 1; setTimeout(function () { window.SLIDES.forEach(function (q) { var i = new Image(); i.src = q.src; }); }, 1200); }
       T('greet', 'أهلاً ' + (S.name || 'صديقي') + ' 👋 &nbsp;<span style="font-size:.6em;color:#0f7a6e">' + t.pts + ' نقطة</span>', 38, 'r');
     }
 
