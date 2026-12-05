@@ -15,7 +15,7 @@
 </head>
 <body>
 <div id="frame">
-  <img id="slide" alt="" draggable="false">
+  <img id="slide" src="login.jpg" alt="" draggable="false">
   <div id="hot"></div>
   <div id="marks"></div>
 </div>
@@ -27,9 +27,6 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.getRegistrations().then(function (rs) {
     rs.forEach(function (r) { r.unregister(); });
   }).catch(function () {});
-  if (window.caches && caches.keys) {
-    caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
-  }
 }
 document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
 document.addEventListener('dblclick', function (e) { e.preventDefault(); });
