@@ -104,11 +104,14 @@
   function render() {
     clearTimers();
     var s = BY[cur];
-    if (elImg.getAttribute('src') !== s.src) {
-      elImg.style.visibility = 'hidden';
-      elImg.onload = elImg.onerror = function () { elImg.style.visibility = 'visible'; };
+    if (elImg.getAttribute('src') === s.src && elImg.complete && elImg.naturalWidth) {
+      elImg.style.visibility = 'visible'; elMarks.style.visibility = 'visible';
+    } else {
+      elImg.style.visibility = 'hidden'; elMarks.style.visibility = 'hidden';
+      elImg.onload = function () { elImg.style.visibility = 'visible'; elMarks.style.visibility = 'visible'; };
+      elImg.onerror = function () { elImg.removeAttribute('src'); };
       elImg.src = s.src;
-    } else { elImg.style.visibility = 'visible'; }
+    }
     layout();
     elHot.innerHTML = ''; elMarks.innerHTML = '';
     var hs = s.hs, k = s.kind;
@@ -130,7 +133,7 @@
       for (var i = 1; i <= 6; i++) (function (n) { H_('l' + n, function () { go('l' + n + 'a'); }); })(i);
       H_('games', function () { go('games'); });
       H_('progress', function () { go('progress'); });
-      H_('exit', function () { go('login'); });
+      H_('exit', function () { S.name = ''; save(); go('login'); });
       var t = totals();
       if (!window.__pl) { window.__pl = 1; setTimeout(function () { window.SLIDES.forEach(function (q) { var i = new Image(); i.src = q.src; }); }, 1200); }
       T('greet', 'أهلاً ' + (S.name || 'صديقي') + ' &nbsp;<span style="font-size:.6em;color:#0f7a6e">' + t.pts + ' نقطة</span>', 38, 'r');
