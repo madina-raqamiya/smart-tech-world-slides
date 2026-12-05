@@ -19,13 +19,13 @@
     return { pts: pts, st: st, les: Object.keys(S.lessons).length };
   }
   function msgFor(p) {
-    if (p >= 1) return 'ممتاز جداً! علامة كاملة 🌟';
-    if (p >= 0.8) return 'رائع! أداء مميز 👏';
-    if (p >= 0.6) return 'جيد جداً! قليل من المراجعة وتصل للقمة 💪';
-    if (p >= 0.4) return 'محاولة جيدة، راجع الدرس وجرّب مرة أخرى 😊';
-    return 'لا تقلق، التعلم يحتاج محاولات. أعد المحاولة 🌱';
+    if (p >= 1) return 'ممتاز جداً! علامة كاملة';
+    if (p >= 0.8) return 'رائع! أداء مميز';
+    if (p >= 0.6) return 'جيد جداً! قليل من المراجعة وتصل للقمة';
+    if (p >= 0.4) return 'محاولة جيدة، راجع الدرس وجرّب مرة أخرى';
+    return 'لا تقلق، التعلم يحتاج محاولات. أعد المحاولة';
   }
-  var OK = ['أحسنت! 🎉', 'إجابة صحيحة! ⭐', 'رائع! 👏', 'ممتاز! 🌟', 'عظيم! 💪'], NO = ['حاول مرة أخرى 💡', 'ليست هذه الإجابة 🤔', 'لا بأس، تعلّم منها 🌱'];
+  var OK = ['أحسنت!', 'إجابة صحيحة!', 'رائع!', 'ممتاز!', 'عظيم!'], NO = ['حاول مرة أخرى', 'ليست هذه الإجابة', 'لا بأس، تعلّم منها'];
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
@@ -133,7 +133,7 @@
       H_('exit', function () { go('login'); });
       var t = totals();
       if (!window.__pl) { window.__pl = 1; setTimeout(function () { window.SLIDES.forEach(function (q) { var i = new Image(); i.src = q.src; }); }, 1200); }
-      T('greet', 'أهلاً ' + (S.name || 'صديقي') + ' 👋 &nbsp;<span style="font-size:.6em;color:#0f7a6e">' + t.pts + ' نقطة</span>', 38, 'r');
+      T('greet', 'أهلاً ' + (S.name || 'صديقي') + ' &nbsp;<span style="font-size:.6em;color:#0f7a6e">' + t.pts + ' نقطة</span>', 38, 'r');
     }
 
     if (k === 'lesson') {
