@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; height:100%; width:100%; overflow:hidden; position:fixed; inset:0; background:#04201f; touch-action:none; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif; }
+#frame { position:absolute; overflow:hidden; background:#04201f; --k:0.3; }
+#slide { display:block; width:100%; height:100%; }
+#hot, #marks { position:absolute; inset:0; }
+#marks { pointer-events:none; }
+.hot { position:absolute; background:transparent; border-radius:20px; cursor:pointer; }
+.hot:active { background:rgba(255,255,255,.18); }
+.sel { position:absolute; border:calc(var(--k)*5px) solid #ffc233; border-radius:calc(var(--k)*22px); background:rgba(255,194,51,.22); }
+.ok  { position:absolute; border:calc(var(--k)*5px) solid #1fb36b; border-radius:calc(var(--k)*22px); background:rgba(31,179,107,.22); }
+.bad { position:absolute; border:calc(var(--k)*5px) solid #e04545; border-radius:calc(var(--k)*22px); background:rgba(224,69,69,.22); }
+.t { position:absolute; display:flex; align-items:center; justify-content:center; text-align:center; color:#0a3d3a; font-weight:800; line-height:1.35; overflow:hidden; padding:0 calc(var(--k)*14px); direction:rtl; }
+.t.r { justify-content:flex-start; text-align:right; }
+.t.l { justify-content:flex-end; text-align:left; }
+.t.cell { font-weight:700; }
+.t.fb { justify-content:flex-start; text-align:right; font-weight:700; }
+.t.fbok { color:#0b6b3e; } .t.fbno { color:#a02020; }
+.t .off { opacity:.25; }
+.num { position:absolute; display:flex; align-items:center; justify-content:center; border-radius:50%; background:#1fb36b; color:#fff; font-weight:800; }
+.namein { position:absolute; background:transparent; border:0; outline:0; color:#0a3d3a; font-weight:800; font-family:inherit; text-align:right; direction:rtl; padding:0 calc(var(--k)*30px); border-radius:999px; -webkit-user-select:text; user-select:text; touch-action:auto; pointer-events:auto; -webkit-appearance:none; appearance:none; font-size:calc(var(--k)*32px); }
+.namein::placeholder { color:transparent; }
+#rotate { position:fixed; left:50%; bottom:10px; transform:translateX(-50%); display:none; padding:5px 12px; border-radius:999px; background:rgba(6,60,58,.85); color:#fff; font:500 12px/1.4 system-ui,sans-serif; pointer-events:none; }
