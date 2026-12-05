@@ -1,4 +1,4 @@
-var C = 'stw-slides-v2';
+var C = 'stw-slides-v3';
 var ASSETS = ['./', 'index.html', 'style.css', 'app.js', 'slides.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(fetch('slides.js', { cache: 'reload' }).then(function (r) { return r.text(); }).then(function (t) {
