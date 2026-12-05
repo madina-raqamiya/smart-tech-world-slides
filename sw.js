@@ -1,5 +1,5 @@
-var C = 'stw-slides-v1';
-var ASSETS = ['./', 'index.html', 'style.css', 'app.js', 'slides.js', 'manifest.json', '27-icon-192.png', '28-icon-512.png', '29-icon-maskable-512.png', '4-apple-touch-icon.png'];
+var C = 'stw-slides-v2';
+var ASSETS = ['./', 'index.html', 'style.css', 'app.js', 'slides.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(fetch('slides.js', { cache: 'reload' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/"src":"([^"]+)"/g) || [];
