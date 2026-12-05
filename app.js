@@ -108,8 +108,16 @@
       elImg.style.visibility = 'visible'; elMarks.style.visibility = 'visible';
     } else {
       elImg.style.visibility = 'hidden'; elMarks.style.visibility = 'hidden';
-      elImg.onload = function () { elImg.style.visibility = 'visible'; elMarks.style.visibility = 'visible'; };
-      elImg.onerror = function () { elImg.removeAttribute('src'); };
+      elImg.removeAttribute('src');
+      var shown = false;
+      var reveal = function () {
+        if (shown || cur !== s.id) return;
+        shown = true; clearTimeout(fallback);
+        elImg.style.visibility = 'visible'; elMarks.style.visibility = 'visible';
+      };
+      var fallback = setTimeout(reveal, 1200);
+      elImg.onload = reveal;
+      elImg.onerror = function () { later(function () { if (!shown && cur === s.id) { elImg.src = s.src + '?r=' + Date.now(); } }, 300); };
       elImg.src = s.src;
     }
     layout();
