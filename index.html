@@ -9,25 +9,32 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="27-icon-192.png">
+<link rel="icon" href="27-icon-192.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="frame">
-  <img id="slide" src="login.jpg" alt="" draggable="false">
-  <div id="hot"></div>
-  <div id="marks"></div>
+<div id="app">
+  <header id="hdr">
+    <h1 id="ttl">عالم التكنولوجيا الذكي</h1>
+    <span id="sub"></span>
+    <button id="chip" class="chip" type="button" hidden>الفهرس</button>
+  </header>
+  <main id="main"><div id="scr"></div></main>
+  <footer id="ftr">
+    <button id="btnNext" class="nav next" type="button">أكمل</button>
+    <button id="btnBack" class="nav back" type="button">رجوع</button>
+  </footer>
 </div>
-<div id="rotate">أدر جوالك بالعرض</div>
-<script src="slides.js"></script>
+<div id="probe" aria-hidden="true"></div>
+<script src="content.js"></script>
 <script src="app.js"></script>
 <script>
 try {
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then(function (rs) {
-      rs.forEach(function (r) { try { r.unregister(); } catch (e) {} });
-    }).catch(function () {});
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
   }
 } catch (e) {}
 document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
